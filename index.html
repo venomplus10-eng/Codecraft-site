@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeCraft — Научись кодить с нуля</title>
+    <style>
+      /*
+       * Тренды 2026: Mobile-first, Dark mode, Glassmorphism, Neon accents, Smooth animations
+       * Шрифты: Используем системные (без Google Fonts) для скорости загрузки.
+       */
+      :root {
+          --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          --color-bg: #0a0e17;
+          --color-bg-secondary: #121620;
+          --color-glass-bg: rgba(255, 255, 255, 0.06);
+          --color-glass-border: rgba(255, 255, 255, 0.12);
+          --color-text-primary: #f5f5f5;
+          --color-text-secondary: #a3a8b5;
+          --color-accent: #00d4ff;
+          --color-accent-glow: rgba(0, 212, 255, 0.6);
+          --color-accent-alt: #ff6b00;
+          --radius: 16px;
+          --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      @media (prefers-color-scheme: light) {
+          :root {
+              --color-bg: #f8f9fa;
+              --color-bg-secondary: #ffffff;
+              --color-glass-bg: rgba(0, 0, 0, 0.04);
+              --color-glass-border: rgba(0, 0, 0, 0.1);
+              --color-text-primary: #121620;
+              --color-text-secondary: #495057;
+          }
+      }
+
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: var(--font-primary);
+          background-color: var(--color-bg);
+          color: var(--color-text-primary);
+          line-height: 1.6;
+          overflow-x: hidden;
+      }
+
+      /* Эффект стекла (Glassmorphism) */
+      .glass-card {
+          background: var(--color-glass-bg);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid var(--color-glass-border);
+          border-radius: var(--radius);
+          box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+      }
+
+      /* Неоновый градиент для акцентов */
+      .neon-gradient {
+          background: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+      }
+
+      /* Базовая типографика */
+      h1, h2, h3 {
+          font-weight: 700;
+          line-height: 1.2;
+      }
+
+      h1 {
+          font-size: clamp(2.5rem, 8vw, 4rem);
+      }
+
+      h2 {
+          font-size: clamp(1.8rem, 5vw, 2.5rem);
+          text-align: center;
+          margin-bottom: 1.5rem;
+      }
+
+      p {
+          color: var(--color-text-secondary);
+          font-size: 1rem;
+      }
+
+      a {
+          color: var(--color-accent);
+          text-decoration: none;
+          transition: var(--transition);
+      }
+
+      a:hover {
+          color: var(--color-accent-alt);
+      }
+
+      button, input, textarea {
+          font-family: var(--font-primary);
+      }
+
+      /* 1. Header */
+      header {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          padding: 1rem 2rem;
+          z-index: 1000;
+          background: var(--color-bg);
+          border-bottom: 1px solid var(--color-glass-border);
+          backdrop-filter: blur(16px);
+      }
+
+      .header-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+      }
+
+      .logo {
+          font-size: 1.5rem;
+          font-weight: 800;
+          background: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+
+      nav ul {
+          list-style: none;
+          display: flex;
+          gap: 2rem;
+      }
+
+      nav a {
+          color: var(--color-text-secondary);
+          font-weight: 500;
+          position: relative;
+      }
+
+      nav a::after {
+          content: '';
+          position: absolute;
+          width: 0;
+          height: 2px;
+          bottom: -4px;
+          left: 0;
+          background: var(--color-accent);
+          transition: var(--transition);
+      }
+
+      nav a:hover::after {
+          width: 100%;
+      }
+
+      /* 2. Hero-секция */
+      .hero {
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem;
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+      }
+
+      .hero::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: radial-gradient(circle at 20% 80%, var(--color-accent-glow) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, var(--color-accent-alt) 0%, transparent 50%);
+          opacity: 0.1;
+          pointer-events: none;
+          animation: float 20s ease-in-out infinite;
+      }
+
+      .hero-content {
+          position: relative;
+          z-index: 10;
+          max-width: 800px;
+          margin: 0 auto;
+      }
+
+      .cta-button {
+          display: inline-block;
+          margin-top: 2rem;
+          padding: 1rem 2.5rem;
+          background: var(--color-accent);
+          border: 2px solid var(--color-accent);
+          color: var(--color-bg);
+          font-weight: 700;
+          border-radius: 999px;
+          cursor: pointer;
+          box-shadow: 0 4px 20px var(--color-accent-glow);
+          transition: var(--transition);
+          position: relative;
+          overflow: hidden;
+      }
+
+      .cta-button::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, var(--color-accent-glow), transparent);
+          transition: var(--transition);
+      }
+
+      .cta-button:hover {
+          background: var(--color-accent);
+          color: var(--color-bg);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 32px var(--color-accent-glow);
+      }
+
+      .cta-button:hover::before {
+          left: 100%;
+      }
+
+      /* 3. О школе */
+      .about {
+          padding: 4rem 2rem;
+          text-align: center;
+      }
+
+      .about p {
+          max-width: 700px;
+          margin: 0 auto;
+          font-size: 1.125rem;
+      }
+
+      /* 4. Направления обучения */
+      .courses {
+          padding: 4rem 2rem;
+          background: var(--color-bg-secondary);
+      }
+
+      .courses-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          max-width: 1200px;
+          margin: 0 auto;
+      }
+
+      .course-card {
+          position: relative;
+          padding: 2.5rem 2rem;
+          text-align: center;
+          transition: var(--transition);
+          border: 1px solid var(--color-glass-border);
+      }
+
+      .course-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+      }
+
+      .course-card h3 {
+          margin-bottom: 1rem;
+      }
+
+      .course-tag {
+          display: inline-block;
+          padding: 0.25rem 1rem;
+          background: var(--color-accent);
+          color: var(--color-bg);
+          border-radius: 999px;
+          font-size: 0.875rem;
+          margin-bottom: 1.5rem;
+      }
+
+      /* 5. Преимущества */
+      .features {
+          padding: 4rem 2rem;
+          text-align: center;
+      }
+
+      .features-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          max-width: 900px;
+          margin: 2rem auto 0;
+      }
+
+      .feature-item {
+          padding: 2rem;
+          .glass-card;
+      }
+
+      .feature-icon {
+          font-size: 2.5rem;
+          margin-bottom: 1rem;
+          background: var(--color-accent);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+
+      /* 6. Отзывы */
+      .testimonials {
+          padding: 4rem 2rem;
+          background: var(--color-bg-secondary);
+      }
+
+      .testimonial-slider {
+          position: relative;
+          max-width: 800px;
+          margin: 2rem auto 0;
+          padding: 2rem;
+          .glass-card;
+      }
+
+      .testimonial-text {
+          font-style: italic;
+          margin-bottom: 1.5rem;
+      }
+
+      .testimonial-author {
+          font-weight: 600;
+          color: var(--color-accent);
+      }
+
+      .slider-nav {
+          display: flex;
+          justify-content: center;
+          gap: 1rem;
+          margin-top: 2rem;
+      }
+
+      .slider-btn {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: var(--color-text-secondary);
+          border: none;
+          cursor: pointer;
+      }
+
+      .slider-btn.active {
+          background: var(--color-accent);
+      }
+
+      /* 7. Форма записи */
+      .cta-form {
+          padding: 4rem 2rem;
+          text-align: center;
+      }
+
+      .form-container {
+          max-width: 500px;
+          margin: 0 auto;
+          .glass-card;
+          padding: 2.5rem 2rem;
+      }
+
+      .form-container h2 {
+          margin-bottom: 2rem;
+      }
+
+      .form-group {
+          margin-bottom: 1.5rem;
+          text-align: left;
+      }
+
+      .form-group label {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group textarea {
+          width: 100%;
+          padding: 1rem;
+          background: var(--color-bg);
+          border: 1px solid var(--color-glass-border);
+          border-radius: var(--radius);
+          color: var(--color-text-primary);
+          transition: var(--transition);
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+          outline: none;
+          border-color: var(--color-accent);
+          box-shadow: 0 0 0 3px var(--color-accent-glow);
+      }
+
+      .submit-btn {
+          width: 100%;
+          padding: 1.2rem;
+          background: var(--color-accent);
+          color: var(--color-bg);
+          border: none;
+          border-radius: var(--radius);
+          font-weight: 600;
+          font-size: 1.1rem;
+          cursor: pointer;
+          transition: var(--transition);
+      }
+
+      .submit-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 25px var(--color-accent-glow);
+      }
+
+      /* 8. Footer */
+      footer {
+          background: var(--color-bg-secondary);
+          padding: 3rem 2rem 1rem;
+          text-align: center;
+          border-top: 1px solid var(--color-glass-border);
+      }
+
+      .footer-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          max-width: 1200px;
+          margin: 0 auto;
+      }
+
+      .footer-logo {
+          font-size: 1.5rem;
+          font-weight: 800;
+          .neon-gradient;
+      }
+
+      .social-links a {
+          font-size: 1.5rem;
+          margin: 0 0.5rem;
+      }
+
+      .footer-bottom {
+          margin-top: 2rem;
+          padding-top: 2rem;
+          border-top: 1px solid var(--color-glass-border);
+          font-size: 0.875rem;
+          color: var(--color-text-secondary);
+      }
+
+      /* Адаптивность (Desktop) */
+      @media (min-width: 768px) {
+          .courses-grid {
+              grid-template-columns: repeat(2, 1fr);
+          }
+
+          .features-grid {
+              grid-template-columns: repeat(3, 1fr);
+          }
+
+          .footer-grid {
+              grid-template-columns: 1fr 1fr 1fr;
+              text-align: left;
+          }
+
+          .footer-bottom {
+              text-align: center;
+          }
+      }
+
+      @media (min-width: 1024px) {
+          nav ul {
+              gap: 3rem;
+          }
+      }
+
+      /* Плавные анимации */
+      @keyframes float {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(180deg); }
+      }
+
+      .hero-content {
+          animation: fadeInUp 1s ease-out;
+      }
+
+      @keyframes fadeInUp {
+          from {
+              opacity: 0;
+              transform: translateY(30px);
+          }
+          to {
+              opacity: 1;
+              transform: translateY(0);
+          }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="logo">CodeCraft</div>
+        <nav>
+          <ul>
+            <li><a href="#about">О школе</a></li>
+            <li><a href="#courses">Курсы</a></li>
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#form">Записаться</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h1>
+            От первого <span class="neon-gradient">Hello, World!</span> до
+            первого оффера
+          </h1>
+          <p>
+            Практическое обучение Python и Frontend с ментором. Соберешь
+            портфолио, которое заметят в IT-компаниях.
+          </p>
+          <button
+            class="cta-button"
+            onclick="
+              document
+                .getElementById('form')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Начать бесплатно
+          </button>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <h2>Современное IT-образование без воды</h2>
+        <p>
+          Мы в CodeCraft верим, что программирование — это навык, доступный
+          каждому. Наша миссия — убрать барьеры между теорией и практикой. Мы не
+          читаем скучные лекции, мы пишем код с первого дня, решаем реальные
+          задачи бизнеса и готовим тебя к собеседованиям в топовые компании.
+        </p>
+      </section>
+
+      <section id="courses" class="courses">
+        <h2>Выбери свое направление</h2>
+        <div class="courses-grid">
+          <div class="course-card glass-card">
+            <div class="course-tag">Python</div>
+            <h3>Python Developer</h3>
+            <p>
+              Освой самый востребованный язык: от синтаксиса до Django и
+              FastAPI. Научим писать чистый код, работать с базами данных и API.
+            </p>
+          </div>
+          <div class="course-card glass-card">
+            <div class="course-tag">Frontend</div>
+            <h3>Frontend-разработка</h3>
+            <p>
+              Создавай современные интерфейсы. HTML, CSS, JavaScript, React.
+              Изучим анимации, адаптив и деплой проектов на реальных хостингах.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <h2>Почему студенты выбирают нас</h2>
+        <div class="features-grid">
+          <div class="feature-item glass-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Проектный подход</h3>
+            <p>
+              За курс ты создашь 3 реальных приложения, которые можно смело
+              добавлять в резюме.
+            </p>
+          </div>
+          <div class="feature-item glass-card">
+            <div class="feature-icon">💬</div>
+            <h3>Личный ментор</h3>
+            <p>
+              Опытный разработчик проверяет твой код, отвечает на вопросы в чате
+              24/7 и помогает с блокерами.
+            </p>
+          </div>
+          <div class="feature-item glass-card">
+            <div class="feature-icon">💼</div>
+            <h3>Карьерный трек</h3>
+            <p>
+              Поможем составить резюме, подготовиться к техническим интервью и
+              найти первую работу.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="testimonials">
+        <h2>Отзывы наших выпускников</h2>
+        <div class="testimonial-slider glass-card">
+          <div class="testimonial-slide active">
+            <p class="testimonial-text">
+              "Пришел с нуля, через 4 месяца устроился Junior Python
+              разработчиком. Менторы реально тащат, код-ревью жесткие, но
+              справедливые."
+            </p>
+            <p class="testimonial-author">— Алексей, Backend-разработчик</p>
+          </div>
+          <div class="testimonial-slide">
+            <p class="testimonial-text">
+              "Собрал портфолио из 5 проектов на React. Понравилось, что дают не
+              только теорию, но и учат работать в команде через Git."
+            </p>
+            <p class="testimonial-author">— Мария, Frontend-разработчик</p>
+          </div>
+          <div class="testimonial-slide">
+            <p class="testimonial-text">
+              "Лучшее вложение в себя. Атмосфера очень дружелюбная, никакой
+              дедовщины. Помогли с английским для IT."
+            </p>
+            <p class="testimonial-author">— Дмитрий, Python Developer</p>
+          </div>
+          <div class="slider-nav">
+            <button class="slider-btn active" onclick="showSlide(0)"></button>
+            <button class="slider-btn" onclick="showSlide(1)"></button>
+            <button class="slider-btn" onclick="showSlide(2)"></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" class="cta-form">
+        <h2>Попробуй бесплатно</h2>
+        <p>
+          Запишись на пробный урок. За 60 минут напишем свой первый скрипт и
+          составим план твоего обучения.
+        </p>
+        <div class="form-container glass-card">
+          <form onsubmit="return false;">
+            <div class="form-group">
+              <label for="name">Имя</label>
+              <input type="text" id="name" placeholder="Иван Иванов" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="example@code.ru"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="course">Интересует курс</label>
+              <select
+                id="course"
+                style="
+                  width: 100%;
+                  padding: 1rem;
+                  background: var(--color-bg);
+                  border: 1px solid var(--color-glass-border);
+                  border-radius: var(--radius);
+                  color: var(--color-text-primary);
+                "
+              >
+                <option>Python Developer</option>
+                <option>Frontend-разработка</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Комментарий</label>
+              <textarea
+                id="message"
+                rows="3"
+                placeholder="Расскажи о своем опыте..."
+              ></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Записаться на урок</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo">CodeCraft</div>
+            <p>Твой путь в IT начинается здесь.</p>
+          </div>
+          <div>
+            <h4>Навигация</h4>
+            <ul
+              style="
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+              "
+            >
+              <li><a href="#about">О школе</a></li>
+              <li><a href="#courses">Курсы</a></li>
+              <li><a href="#features">Преимущества</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Социальные сети</h4>
+            <div class="social-links">
+              <a href="#">TG</a>
+              <a href="#">YT</a>
+              <a href="#">VK</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          &copy; 2026 CodeCraft. Все права защищены. Политика
+          конфиденциальности.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Простой скрипт для слайдера отзывов
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".testimonial-slide");
+      const dots = document.querySelectorAll(".slider-btn");
+
+      function showSlide(index) {
+        slides.forEach((s) => s.classList.remove("active"));
+        dots.forEach((d) => d.classList.remove("active"));
+
+        currentSlide = index;
+        if (currentSlide >= slides.length) currentSlide = 0;
+        if (currentSlide < 0) currentSlide = slides.length - 1;
+
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+      }
+
+      // Автосмена слайдов каждые 8 секунд
+      setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, 8000);
+    </script>
+  </body>
+</html>
