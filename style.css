@@ -188,9 +188,13 @@ section {
   color: var(--neon-2);
 }
 
-/* бургер (чистый CSS) */
+/* бургер-меню (мобильные, < 768px) */
 #burger-toggle {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 .burger {
   display: flex;
@@ -198,19 +202,35 @@ section {
   gap: 5px;
   cursor: pointer;
   padding: 6px;
+  border-radius: 8px;
 }
 .burger span {
   width: 24px;
   height: 2px;
   background: var(--text);
   border-radius: 2px;
-  transition: var(--transition);
+  transition:
+    transform var(--transition),
+    opacity var(--transition);
+}
+#burger-toggle:focus-visible ~ .header__inner .burger {
+  outline: 2px solid var(--neon-2);
+  outline-offset: 2px;
 }
 .mobile-nav {
-  display: none;
+  display: flex;
   flex-direction: column;
-  padding: 16px 20px 24px;
   gap: 4px;
+  max-height: 0;
+  padding: 0 20px;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.4s ease,
+    padding 0.4s ease,
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 }
 .mobile-nav .nav__link {
   margin: 0;
@@ -219,7 +239,10 @@ section {
   border-bottom: 1px solid var(--glass-border);
 }
 #burger-toggle:checked ~ .mobile-nav {
-  display: flex;
+  max-height: 420px;
+  padding: 16px 20px 24px;
+  visibility: visible;
+  opacity: 1;
 }
 #burger-toggle:checked ~ .header__inner .burger span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
@@ -281,6 +304,33 @@ section {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ============ ПОЯВЛЕНИЕ КАРТОЧЕК ПРИ ПРОКРУТКЕ ============ */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  will-change: opacity, transform;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: revealUp 0.7s ease backwards;
+  animation-delay: var(--reveal-delay, 0s);
+}
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* сохраняем hover-подъём карточки после анимации появления */
+.js .course-card.reveal.is-visible:hover {
+  transform: translateY(-6px);
 }
 
 /* ============ О ШКОЛЕ ============ */
@@ -434,15 +484,20 @@ section {
 }
 .review {
   padding: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 .review__stars {
   color: var(--neon-2);
   margin-bottom: 14px;
   letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
 }
 .review__text {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
   margin-bottom: 20px;
+  color: #ffffff;
 }
 .review__author {
   display: flex;
@@ -463,10 +518,14 @@ section {
 .review__name {
   font-size: 0.95rem;
   font-weight: 600;
+  color: #ffffff;
 }
 .review__role {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #c8d1e2;
+}
+#reviews .section-subtitle {
+  color: #c8d1e2;
 }
 
 /* ============ ФОРМА ============ */
@@ -590,17 +649,23 @@ section {
   }
 }
 
-/* ============ ДЕСКТОП ============ */
-@media (min-width: 960px) {
-  section {
-    padding: 96px 0;
-  }
+/* ============ НАВИГАЦИЯ ОТ 768px (планшет / десктоп) ============ */
+@media (min-width: 768px) {
   .burger,
-  .mobile-nav {
+  .mobile-nav,
+  #burger-toggle:checked ~ .mobile-nav {
     display: none;
   }
   .nav {
     display: flex;
+    align-items: center;
+  }
+}
+
+/* ============ ДЕСКТОП ============ */
+@media (min-width: 960px) {
+  section {
+    padding: 96px 0;
   }
   .courses-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -616,5 +681,18 @@ section {
   }
   .hero__text {
     font-size: 1.15rem;
+  }
+}
+
+/* ============ УМЕНЬШЕННАЯ АНИМАЦИЯ ============ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal,
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }

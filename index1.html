@@ -9,12 +9,22 @@
       content="CodeCraft — онлайн-школа программирования. Курсы Python и Frontend с практикой и поддержкой менторов."
     />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // включает состояния анимаций только при работающем JS (прогрессивное улучшение)
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <!-- ===== HEADER ===== -->
     <header class="header">
       <div class="container">
-        <input type="checkbox" id="burger-toggle" />
+        <input
+          type="checkbox"
+          id="burger-toggle"
+          aria-label="Открыть меню навигации"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        />
         <div class="header__inner">
           <a href="#top" class="logo">Code<span>Craft</span></a>
           <nav class="nav" aria-label="Основная навигация">
@@ -33,7 +43,11 @@
             <span></span><span></span><span></span>
           </label>
         </div>
-        <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <nav
+          class="mobile-nav"
+          id="mobile-nav"
+          aria-label="Мобильная навигация"
+        >
           <a class="nav__link" href="#about">О школе</a>
           <a class="nav__link" href="#courses">Курсы</a>
           <a class="nav__link" href="#features">Преимущества</a>
@@ -105,7 +119,7 @@
             Два главных трека для старта в IT — с нуля до оффера.
           </p>
           <div class="courses-grid">
-            <article class="course-card glass course-card--python">
+            <article class="course-card glass course-card--python reveal">
               <div class="course-card__icon">🐍</div>
               <h3>Python-разработчик</h3>
               <p>
@@ -125,7 +139,7 @@
               <a href="#signup" class="course-card__link">Узнать подробнее →</a>
             </article>
 
-            <article class="course-card glass course-card--frontend">
+            <article class="course-card glass course-card--frontend reveal">
               <div class="course-card__icon">💻</div>
               <h3>Frontend-разработчик</h3>
               <p>
@@ -317,5 +331,74 @@
         <p>© 2026 CodeCraft. Все права защищены.</p>
       </div>
     </footer>
+
+    <script>
+      // ===== Бургер-меню: синхронизация aria и закрытие после выбора пункта =====
+      (function () {
+        const toggle = document.getElementById("burger-toggle");
+        const mobileNav = document.getElementById("mobile-nav");
+        if (!toggle || !mobileNav) return;
+
+        const syncState = () => {
+          toggle.setAttribute("aria-expanded", String(toggle.checked));
+          toggle.setAttribute(
+            "aria-label",
+            toggle.checked
+              ? "Закрыть меню навигации"
+              : "Открыть меню навигации",
+          );
+        };
+
+        toggle.addEventListener("change", syncState);
+
+        mobileNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            toggle.checked = false;
+            syncState();
+          });
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && toggle.checked) {
+            toggle.checked = false;
+            syncState();
+            toggle.focus({ preventScroll: true });
+          }
+        });
+
+        syncState();
+      })();
+
+      // ===== Плавное появление карточек курсов при прокрутке =====
+      (function () {
+        const items = document.querySelectorAll(".reveal");
+        if (!items.length) return;
+
+        if (!("IntersectionObserver" in window)) {
+          items.forEach((item) => item.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+        );
+
+        items.forEach((item, index) => {
+          item.style.setProperty(
+            "--reveal-delay",
+            `${Math.min(index * 0.12, 0.36)}s`,
+          );
+          observer.observe(item);
+        });
+      })();
+    </script>
   </body>
 </html>
