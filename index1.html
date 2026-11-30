@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeCraft — школа программирования</title>
+    <meta
+      name="description"
+      content="CodeCraft — онлайн-школа программирования. Курсы Python и Frontend с практикой и поддержкой менторов."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // включает состояния анимаций только при работающем JS (прогрессивное улучшение)
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="container">
+        <input
+          type="checkbox"
+          id="burger-toggle"
+          aria-label="Открыть меню навигации"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        />
+        <div class="header__inner">
+          <a href="#top" class="logo">Code<span>Craft</span></a>
+          <nav class="nav" aria-label="Основная навигация">
+            <a class="nav__link" href="#about">О школе</a>
+            <a class="nav__link" href="#courses">Курсы</a>
+            <a class="nav__link" href="#features">Преимущества</a>
+            <a class="nav__link" href="#reviews">Отзывы</a>
+            <a
+              class="nav__link"
+              href="#signup"
+              style="color: var(--neon-2); font-weight: 600"
+              >Записаться</a
+            >
+          </nav>
+          <label for="burger-toggle" class="burger" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+          </label>
+        </div>
+        <nav
+          class="mobile-nav"
+          id="mobile-nav"
+          aria-label="Мобильная навигация"
+        >
+          <a class="nav__link" href="#about">О школе</a>
+          <a class="nav__link" href="#courses">Курсы</a>
+          <a class="nav__link" href="#features">Преимущества</a>
+          <a class="nav__link" href="#reviews">Отзывы</a>
+          <a
+            class="nav__link"
+            href="#signup"
+            style="color: var(--neon-2); font-weight: 600"
+            >Записаться</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===== HERO ===== -->
+      <section class="hero">
+        <div class="container">
+          <span class="hero__badge">🚀 Старт ближайших групп — уже скоро</span>
+          <h1 class="hero__title">
+            Код, который<br />меняет <span class="accent">твою карьеру</span>
+          </h1>
+          <p class="hero__text">
+            Научитесь программировать с нуля за 6 месяцев: живые занятия,
+            реальные проекты и менторы из IT-компаний.
+          </p>
+          <div class="hero__actions">
+            <a href="#signup" class="btn btn-primary">Бесплатный урок</a>
+            <a href="#courses" class="btn btn-ghost">Выбрать курс</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== О ШКОЛЕ ===== -->
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">О школе</h2>
+          <p class="section-subtitle">
+            Миссия CodeCraft — сделать IT доступным каждому.
+          </p>
+          <p class="about__text">
+            Мы верим, что программирование — это навык будущего, доступный
+            каждому. Учат практики: 80% времени — код и проекты, 20% — теория.
+            Малые группы, персональные менторы и карьерный трек помогут сделать
+            первый шаг в IT без боли и хаоса.
+          </p>
+          <div class="about__stats">
+            <div class="stat glass">
+              <div class="stat__num">5 000+</div>
+              <div class="stat__label">выпускников</div>
+            </div>
+            <div class="stat glass">
+              <div class="stat__num">87%</div>
+              <div class="stat__label">находят работу за 3 месяца</div>
+            </div>
+            <div class="stat glass">
+              <div class="stat__num">120+</div>
+              <div class="stat__label">партнёров-работодателей</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== НАПРАВЛЕНИЯ ===== -->
+      <section id="courses">
+        <div class="container">
+          <h2 class="section-title">Направления обучения</h2>
+          <p class="section-subtitle">
+            Два главных трека для старта в IT — с нуля до оффера.
+          </p>
+          <div class="courses-grid">
+            <article class="course-card glass course-card--python reveal">
+              <figure class="course-card__media">
+                <img
+                  class="course-card__image"
+                  src="images/1.jpg"
+                  alt="Курс «Python-разработчик» — код на Python на экране"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <h3>Python-разработчик</h3>
+              <p>
+                От основ синтаксиса до бэкенд-приложений на Django и FastAPI.
+                Финальный проект — полноценное веб-приложение для портфолио.
+              </p>
+              <div class="course-card__tags">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">SQL</span>
+                <span class="tag">API</span>
+              </div>
+              <div class="course-card__meta">
+                <span>⏱ 6 месяцев</span>
+                <span>📈 С нуля</span>
+              </div>
+              <a href="#signup" class="course-card__link">Узнать подробнее →</a>
+            </article>
+
+            <article class="course-card glass course-card--frontend reveal">
+              <figure class="course-card__media">
+                <img
+                  class="course-card__image"
+                  src="images/3.jpg"
+                  alt="Курс «Frontend-разработчик» — вёрстка и интерфейсы"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <h3>Frontend-разработчик</h3>
+              <p>
+                HTML, CSS, JavaScript и React. Учимся собирать современные
+                интерфейсы — от лендингов до SPA с состоянием и роутингом.
+              </p>
+              <div class="course-card__tags">
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">React</span>
+                <span class="tag">Git</span>
+              </div>
+              <div class="course-card__meta">
+                <span>⏱ 5 месяцев</span>
+                <span>📈 С нуля</span>
+              </div>
+              <a href="#signup" class="course-card__link">Узнать подробнее →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ПРЕИМУЩЕСТВА ===== -->
+      <section id="features">
+        <div class="container">
+          <h2 class="section-title">Почему выбирают нас</h2>
+          <p class="section-subtitle">Формат, который реально работает.</p>
+          <div class="features-grid">
+            <div class="feature glass">
+              <div class="feature__icon">👨‍🏫</div>
+              <div>
+                <h3>Менторы-практики</h3>
+                <p>
+                  Разработчики из продуктовых компаний, а не только теоретики.
+                </p>
+              </div>
+            </div>
+            <div class="feature glass">
+              <div class="feature__icon">🛠</div>
+              <div>
+                <h3>Портфолио проектов</h3>
+                <p>4–6 реальных работ в GitHub к концу обучения.</p>
+              </div>
+            </div>
+            <div class="feature glass">
+              <div class="feature__icon">🤝</div>
+              <div>
+                <h3>Карьерный центр</h3>
+                <p>
+                  Помогаем с резюме, откликами и подготовкой к собеседованиям.
+                </p>
+              </div>
+            </div>
+            <div class="feature glass">
+              <div class="feature__icon">♾</div>
+              <div>
+                <h3>Доступ навсегда</h3>
+                <p>Записи уроков и материалы остаются с вами после выпуска.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ОТЗЫВЫ ===== -->
+      <section id="reviews">
+        <div class="container">
+          <h2 class="section-title">Отзывы студентов</h2>
+          <p class="section-subtitle">Истории тех, кто уже прошёл путь.</p>
+          <div class="reviews-grid">
+            <article class="review glass">
+              <div class="review__stars">★★★★★</div>
+              <p class="review__text">
+                «Пришёл с нуля, через полгода получил первый оффер
+                junior-разработчиком. Менторы разбирали мой код построчно — это
+                дорогого стоит.»
+              </p>
+              <div class="review__author">
+                <img
+                  class="review__avatar"
+                  src="images/avatars/1f.jpg"
+                  alt="Алексей Морозов"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <div class="review__name">Алексей Морозов</div>
+                  <div class="review__role">
+                    Python-разработчик, выпуск 2025
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="review glass">
+              <div class="review__stars">★★★★★</div>
+              <p class="review__text">
+                «Совмещала учёбу с работой: гибкий график и записи уроков
+                спасли. Уже на четвёртом месяце делала первые фриланс-заказы.»
+              </p>
+              <div class="review__author">
+                <img
+                  class="review__avatar"
+                  src="images/avatars/2f.jpg"
+                  alt="Мария Соколова"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <div class="review__name">Мария Соколова</div>
+                  <div class="review__role">
+                    Frontend-разработчик, выпуск 2025
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="review glass">
+              <div class="review__stars">★★★★★</div>
+              <p class="review__text">
+                «Больше всего ценю практику: к финалу у меня было полноценное
+                портфолио и уверенность на собеседованиях. Оффер — через 6
+                недель после выпуска.»
+              </p>
+              <div class="review__author">
+                <img
+                  class="review__avatar"
+                  src="images/avatars/3f.png"
+                  alt="Дмитрий Кузнецов"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <div class="review__name">Дмитрий Кузнецов</div>
+                  <div class="review__role">
+                    Python-разработчик, выпуск 2024
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ФОРМА ЗАПИСИ ===== -->
+      <section id="signup" class="cta">
+        <div class="container">
+          <div class="cta__card glass">
+            <h2 class="section-title">
+              Запишитесь на <span class="accent">бесплатный урок</span>
+            </h2>
+            <p>
+              Пробное занятие с ментором — без обязательств и оплаты. Убедитесь,
+              что программирование вам по силам.
+            </p>
+            <form class="form" action="#" method="post">
+              <div class="form__group">
+                <label for="name">Ваше имя</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Иван"
+                  required
+                />
+              </div>
+              <div class="form__group">
+                <label for="phone">Телефон</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="+7 (___) ___-__-__"
+                  required
+                />
+              </div>
+              <div class="form__group form__group--full">
+                <label for="course">Направление</label>
+                <select id="course" name="course" required>
+                  <option value="">Выберите курс</option>
+                  <option value="python">Python-разработчик</option>
+                  <option value="frontend">Frontend-разработчик</option>
+                  <option value="unknown">Пока не определился(-лась)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Записаться на урок
+              </button>
+              <p class="form__note">
+                Нажимая кнопку, вы соглашаетесь с политикой обработки
+                персональных данных.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <a href="#top" class="logo">Code<span>Craft</span></a>
+        <nav class="footer__links" aria-label="Навигация в подвале">
+          <a href="#about">О школе</a>
+          <a href="#courses">Курсы</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#signup">Записаться</a>
+        </nav>
+        <p>© 2026 CodeCraft. Все права защищены.</p>
+      </div>
+    </footer>
+
+    <script>
+      // ===== Бургер-меню: синхронизация aria и закрытие после выбора пункта =====
+      (function () {
+        const toggle = document.getElementById("burger-toggle");
+        const mobileNav = document.getElementById("mobile-nav");
+        if (!toggle || !mobileNav) return;
+
+        const syncState = () => {
+          toggle.setAttribute("aria-expanded", String(toggle.checked));
+          toggle.setAttribute(
+            "aria-label",
+            toggle.checked
+              ? "Закрыть меню навигации"
+              : "Открыть меню навигации",
+          );
+        };
+
+        toggle.addEventListener("change", syncState);
+
+        mobileNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            toggle.checked = false;
+            syncState();
+          });
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && toggle.checked) {
+            toggle.checked = false;
+            syncState();
+            toggle.focus({ preventScroll: true });
+          }
+        });
+
+        syncState();
+      })();
+
+      // ===== Плавное появление карточек курсов при прокрутке =====
+      (function () {
+        const items = document.querySelectorAll(".reveal");
+        if (!items.length) return;
+
+        if (!("IntersectionObserver" in window)) {
+          items.forEach((item) => item.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+        );
+
+        items.forEach((item, index) => {
+          item.style.setProperty(
+            "--reveal-delay",
+            `${Math.min(index * 0.12, 0.36)}s`,
+          );
+          observer.observe(item);
+        });
+      })();
+    </script>
+  </body>
+</html>
